@@ -2,8 +2,10 @@ const path = require("path");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const BundleAnalyzerPlugin =
   require("webpack-bundle-analyzer").BundleAnalyzerPlugin;
+const CssDebugPlugin = require("./CssDebugPlugin");
 
 module.exports = {
+  cache: false,
   mode: "development",
   entry: "./src/index.js",
   output: {
@@ -25,5 +27,6 @@ module.exports = {
       openAnalyzer: false,
       reportFilename: "bundle-report.html",
     }),
+    new CssDebugPlugin(),
   ],
 };
